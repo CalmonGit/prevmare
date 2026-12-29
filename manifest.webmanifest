@@ -1,0 +1,16 @@
+{
+  "name": "PrevMaré — maré e corrente de maré · Amazônia Azul",
+  "short_name": "PrevMaré",
+  "description": "Previsão harmônica de maré e corrente de maré off-line na Amazônia Azul (TPXO8).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#14324f",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
