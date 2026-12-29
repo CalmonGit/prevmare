@@ -16,9 +16,11 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return; // links externos vão direto à rede
   const pedido = e.request.mode === 'navigate' ? 'index.html' : e.request;
-  // cache primeiro: a página tem 7 MB e não deve baixar de novo a cada abertura
+  // cache primeiro: a página tem 7 MB e não deve baixar de novo a cada abertura.
+  // Se o cache sumiu (outro app do mesmo endereço calmongit.github.io pode apagá-lo),
+  // a próxima abertura com internet guarda tudo de novo.
   e.respondWith(caches.open(CACHE).then(c => c.match(pedido, { ignoreSearch: true }).then(r => r || fetch(e.request).then(resp => {
-    if (resp.ok && e.request.mode !== 'navigate') c.put(e.request, resp.clone());
+    if (resp.ok) c.put(e.request.mode === 'navigate' ? 'index.html' : e.request, resp.clone());
     return resp;
   }))));
 });
